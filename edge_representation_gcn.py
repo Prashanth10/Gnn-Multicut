@@ -572,15 +572,26 @@ class SignedGCNLayer(nn.Module):
 
         src, dst = edge_index[0], edge_index[1]
 
-        # Anisotropic signed messages: L_bar[v, u] * h_v^(t-1)
-        messages = laplacian_weights.unsqueeze(-1) * h[src]
-
         # Neighborhood aggregation: sum_{v in N(u)} L_bar[v, u] * h_v^(t-1)
+        # For very large graphs at inference time (no grad), chunk edge messages to
+        # keep peak memory O(N*F + chunk*F) instead of O(|E|*F) with identical math.
+        num_dir_edges = int(edge_index.shape[1])
         neighbor_agg = torch.zeros_like(h)
-        neighbor_agg.index_add_(0, dst, messages)
-
-        # Self-connection + aggregated neighbor messages (Formula 5 & 7)
-        combined = h + neighbor_agg
+        messages: Tensor | None = None
+        if not torch.is_grad_enabled() and num_dir_edges > 200_000:
+            chunk_size = 131_072
+            for start in range(0, num_dir_edges, chunk_size):
+                end = min(start + chunk_size, num_dir_edges)
+                chunk_msg = laplacian_weights[start:end].unsqueeze(-1) * h[src[start:end]]
+                neighbor_agg.index_add_(0, dst[start:end], chunk_msg)
+            # Self-connection + aggregated neighbor messages (Formula 5 & 7), in-place
+            combined = neighbor_agg.add_(h)
+        else:
+            # Anisotropic signed messages: L_bar[v, u] * h_v^(t-1)
+            messages = laplacian_weights.unsqueeze(-1) * h[src]
+            neighbor_agg.index_add_(0, dst, messages)
+            # Self-connection + aggregated neighbor messages (Formula 5 & 7)
+            combined = h + neighbor_agg
 
         # Parameterized node update g_theta^(t)
         out = self.linear(combined)
@@ -604,7 +615,7 @@ class SignedGCNLayer(nn.Module):
                 self.activation_name,
                 _tensor_stats(h),
                 in_norm,
-                _tensor_stats(messages),
+                _tensor_stats(messages) if messages is not None else "chunked",
                 _tensor_stats(neighbor_agg),
                 _tensor_stats(combined),
                 _tensor_stats(out),

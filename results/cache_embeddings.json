@@ -1,0 +1,12 @@
+{
+  "showcase_graph_index": 137,
+  "num_nodes": 21,
+  "num_edges": 210,
+  "pred_cost": -232.78403905348446,
+  "opt_cost": -235.96384014614122,
+  "opt_obj_ratio": 0.9865242017985154,
+  "num_clusters": 3,
+  "diff_edges_vs_opt": 36,
+  "fig1_path": "results/figures/fig1_meaningful_embeddings.png",
+  "fig13_path": "results/figures/fig13_embedding_details.png"
+}

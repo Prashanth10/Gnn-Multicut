@@ -1,0 +1,1336 @@
+{
+  "dataset_stats": [
+    {
+      "name": "IrisMP",
+      "count": 1000,
+      "nodes_mean": 20.025,
+      "nodes_std": 2.587349029412151,
+      "edges_mean": 193.835,
+      "edges_std": 50.47224757230453,
+      "w_min_mean": -4.462737308140934,
+      "w_min_std": 0.37907638667193827,
+      "w_avg_mean": -0.4032493649594238,
+      "w_avg_std": 0.41265785636550667,
+      "w_max_mean": 4.585902578441006,
+      "w_max_std": 0.061132172080437155,
+      "c_y_minus": -1.2274253531681403,
+      "c_y_opt": -1.1748609825584506,
+      "c_ones": -0.40392698327175025,
+      "c_y_plus": 0.8234983698963914,
+      "source_note": "Synthetic complete graphs (1000 test instances, exact ILP)"
+    },
+    {
+      "name": "RandomMP",
+      "count": 1000,
+      "nodes_mean": 179.63,
+      "nodes_std": 30.477321076498836,
+      "edges_mean": 685.937,
+      "edges_std": 116.59183089307759,
+      "w_min_mean": -9.336016281659939,
+      "w_min_std": 1.0945913961183371,
+      "w_avg_mean": 0.004296816165469633,
+      "w_avg_std": 0.08568322229376595,
+      "w_max_mean": 9.366646088005284,
+      "w_max_std": 1.1612479174672037,
+      "c_y_minus": -1.19180895964548,
+      "c_y_opt": -0.8391261226643496,
+      "c_ones": 0.0037313460215558938,
+      "c_y_plus": 1.1955403056670393,
+      "source_note": "Synthetic sparse k-NN graphs (1000 test instances, exact ILP)"
+    },
+    {
+      "name": "BSDS300",
+      "count": 100,
+      "nodes_mean": 50.0,
+      "nodes_std": 0.0,
+      "edges_mean": 119.07,
+      "edges_std": 5.229254248934546,
+      "w_min_mean": -4.93855042105581,
+      "w_min_std": 1.0320459733401472,
+      "w_avg_mean": 0.48250603081233573,
+      "w_avg_std": 0.7946339050386765,
+      "w_max_mean": 4.668387009315384,
+      "w_max_std": 0.664121379772374,
+      "c_y_minus": -0.7456651780439786,
+      "c_y_opt": -0.6862037586995773,
+      "c_ones": 0.4877959413705466,
+      "c_y_plus": 1.233461119414525,
+      "source_note": "OpenGM BSDS300 image-seg real-world subgraphs (100 instances, 50 nodes each; legacy hciweb2 .h5 server offline)"
+    },
+    {
+      "name": "CREMI",
+      "count": 3,
+      "nodes_mean": 31988.333333333332,
+      "nodes_std": 4768.722913131169,
+      "edges_mean": 212685.66666666666,
+      "edges_std": 24766.500847358762,
+      "w_min_mean": -6.90675,
+      "w_min_std": 0.0,
+      "w_avg_mean": -0.15213866343849478,
+      "w_avg_std": 0.2620966192057613,
+      "w_max_mean": 79.52363333333334,
+      "w_max_std": 12.627809156073836,
+      "c_y_minus": -1.013109943744246,
+      "c_y_opt": -1.0022171455608397,
+      "c_ones": -0.1352270276116131,
+      "c_y_plus": 0.877882916132633,
+      "source_note": "Exact CREMI Nature Methods small_problems (3 full volumes: 25k-35k nodes, 178k-236k edges, exact ILP)"
+    },
+    {
+      "name": "Knott",
+      "count": 150,
+      "nodes_mean": 50.0,
+      "nodes_std": 0.0,
+      "edges_mean": 209.38666666666666,
+      "edges_std": 47.893184855003696,
+      "w_min_mean": -10.652104215621948,
+      "w_min_std": 3.7609683972508363,
+      "w_avg_mean": 0.8527023466948062,
+      "w_avg_std": 1.7921910285952116,
+      "w_max_mean": 12.240098725159964,
+      "w_max_std": 3.644730476601672,
+      "c_y_minus": -1.204253701985611,
+      "c_y_opt": -1.1503221588214976,
+      "c_ones": 0.9528023469054377,
+      "c_y_plus": 2.1570560488910484,
+      "source_note": "OpenGM Knott3D (150/300/450) real-world subgraphs (150 instances, 50 nodes each; legacy hciweb2 .h5 server offline)"
+    }
+  ],
+  "table1": [
+    {
+      "key": "IrisMP/GCN_W_BN",
+      "train_dataset": "IrisMP",
+      "variant": "GCN_W_BN",
+      "depth": 12,
+      "alpha": 0.001,
+      "cycle_len": 3,
+      "per_dataset": {
+        "IrisMP": {
+          "dataset": "IrisMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.9887290619572527,
+          "forward_time_s": 1.257948175945785,
+          "rounding_time_s": 0.010185119928792119,
+          "total_time_s": 1.268133295874577,
+          "raw_feasibility_ratio": 0.651,
+          "optimal_solution_ratio": 0.656,
+          "mean_reinstated_edges": 6.08,
+          "feasible_edge_accuracy": 0.9640003095416204,
+          "timed_out_count": 0
+        },
+        "RandomMP": {
+          "dataset": "RandomMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.8040267261524218,
+          "forward_time_s": 4.300876538036391,
+          "rounding_time_s": 0.07338309905026108,
+          "total_time_s": 4.374259637086652,
+          "raw_feasibility_ratio": 0.0,
+          "optimal_solution_ratio": 0.0,
+          "mean_reinstated_edges": 82.762,
+          "feasible_edge_accuracy": 0.7823910942258545,
+          "timed_out_count": 0
+        },
+        "BSDS300": {
+          "dataset": "BSDS300",
+          "num_graphs": 100,
+          "opt_obj_ratio": 0.9058308342839542,
+          "forward_time_s": 0.048671361990273,
+          "rounding_time_s": 0.04444381402572617,
+          "total_time_s": 0.09311517601599917,
+          "raw_feasibility_ratio": 0.36,
+          "optimal_solution_ratio": 0.08,
+          "mean_reinstated_edges": 2.69,
+          "feasible_edge_accuracy": 0.9151759469219787,
+          "timed_out_count": 0
+        },
+        "CREMI": {
+          "dataset": "CREMI",
+          "num_graphs": 3,
+          "opt_obj_ratio": 0.5833734220159317,
+          "forward_time_s": 4.258127506065648,
+          "rounding_time_s": 0.1448645640630275,
+          "total_time_s": 4.4029920701286756,
+          "raw_feasibility_ratio": 0.0,
+          "optimal_solution_ratio": 0.0,
+          "mean_reinstated_edges": 52998.666666666664,
+          "feasible_edge_accuracy": 0.688534096483543,
+          "timed_out_count": 0
+        },
+        "Knott": {
+          "dataset": "Knott",
+          "num_graphs": 150,
+          "opt_obj_ratio": 0.924663731946053,
+          "forward_time_s": 0.295178467000369,
+          "rounding_time_s": 0.0026961449766531587,
+          "total_time_s": 0.29787461197702214,
+          "raw_feasibility_ratio": 0.44666666666666666,
+          "optimal_solution_ratio": 0.21333333333333335,
+          "mean_reinstated_edges": 3.8933333333333335,
+          "feasible_edge_accuracy": 0.9500127356087621,
+          "timed_out_count": 0
+        }
+      },
+      "h_mean": 0.8123819748757992,
+      "forward_time_s": 10.160802049038466,
+      "rounding_time_s": 0.27557274204446003,
+      "total_time_s": 10.436374791082926,
+      "has_timeout_or_oom": false
+    },
+    {
+      "key": "IrisMP/LR",
+      "train_dataset": "IrisMP",
+      "variant": "LR",
+      "depth": null,
+      "alpha": null,
+      "cycle_len": null,
+      "per_dataset": {
+        "IrisMP": {
+          "dataset": "IrisMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.7966705529410469,
+          "forward_time_s": 0.020497747987974435,
+          "rounding_time_s": 0.009378608025144786,
+          "total_time_s": 0.02987635601311922,
+          "raw_feasibility_ratio": 0.004,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 42.469,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "RandomMP": {
+          "dataset": "RandomMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.19255822682044235,
+          "forward_time_s": 0.07051496295025572,
+          "rounding_time_s": 0.14171744900522754,
+          "total_time_s": 0.21223241195548326,
+          "raw_feasibility_ratio": 0.0,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 339.999,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "BSDS300": {
+          "dataset": "BSDS300",
+          "num_graphs": 100,
+          "opt_obj_ratio": 0.8053426757280083,
+          "forward_time_s": 0.0008303120266646147,
+          "rounding_time_s": 0.005562500038649887,
+          "total_time_s": 0.0063928120653145015,
+          "raw_feasibility_ratio": 0.0,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 17.07,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "CREMI": {
+          "dataset": "CREMI",
+          "num_graphs": 3,
+          "opt_obj_ratio": 0.36166797153148816,
+          "forward_time_s": 0.1849704590276815,
+          "rounding_time_s": 0.3889701160369441,
+          "total_time_s": 0.5739405750646256,
+          "raw_feasibility_ratio": 0.0,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 78988.66666666667,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "Knott": {
+          "dataset": "Knott",
+          "num_graphs": 150,
+          "opt_obj_ratio": 0.5680352509071335,
+          "forward_time_s": 0.002058683952782303,
+          "rounding_time_s": 0.08330675703473389,
+          "total_time_s": 0.0853654409875162,
+          "raw_feasibility_ratio": 0.04,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 31.26,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        }
+      },
+      "h_mean": 0.4093131204344314,
+      "forward_time_s": null,
+      "rounding_time_s": null,
+      "total_time_s": 0.9078075960860588,
+      "has_timeout_or_oom": false
+    },
+    {
+      "key": "IrisMP/MLP",
+      "train_dataset": "IrisMP",
+      "variant": "MLP",
+      "depth": null,
+      "alpha": null,
+      "cycle_len": null,
+      "per_dataset": {
+        "IrisMP": {
+          "dataset": "IrisMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.6095333582747824,
+          "forward_time_s": 0.16540547303156927,
+          "rounding_time_s": 0.05724613799247891,
+          "total_time_s": 0.22265161102404818,
+          "raw_feasibility_ratio": 0.012,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 56.228,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "RandomMP": {
+          "dataset": "RandomMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.1854629973146503,
+          "forward_time_s": 0.5638997240457684,
+          "rounding_time_s": 0.12245265097590163,
+          "total_time_s": 0.68635237502167,
+          "raw_feasibility_ratio": 0.0,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 335.86,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "BSDS300": {
+          "dataset": "BSDS300",
+          "num_graphs": 100,
+          "opt_obj_ratio": 0.7914265943245716,
+          "forward_time_s": 0.007277783006429672,
+          "rounding_time_s": 0.0018292040331289172,
+          "total_time_s": 0.00910698703955859,
+          "raw_feasibility_ratio": 0.01,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 16.34,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "CREMI": {
+          "dataset": "CREMI",
+          "num_graphs": 3,
+          "opt_obj_ratio": 0.3851285517734919,
+          "forward_time_s": 0.782435619039461,
+          "rounding_time_s": 0.1446344029973261,
+          "total_time_s": 0.9270700220367871,
+          "raw_feasibility_ratio": 0.0,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 77016.66666666667,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "Knott": {
+          "dataset": "Knott",
+          "num_graphs": 150,
+          "opt_obj_ratio": 0.7565209874302831,
+          "forward_time_s": 0.09693853300996125,
+          "rounding_time_s": 0.002100904006510973,
+          "total_time_s": 0.09903943701647222,
+          "raw_feasibility_ratio": 0.006666666666666667,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 29.466666666666665,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        }
+      },
+      "h_mean": 0.40935197329684925,
+      "forward_time_s": null,
+      "rounding_time_s": null,
+      "total_time_s": 1.9442204321385361,
+      "has_timeout_or_oom": false
+    },
+    {
+      "key": "RandomMP/GCN_W_BN",
+      "train_dataset": "RandomMP",
+      "variant": "GCN_W_BN",
+      "depth": 20,
+      "alpha": 0.002,
+      "cycle_len": 8,
+      "per_dataset": {
+        "IrisMP": {
+          "dataset": "IrisMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.9748277585355319,
+          "forward_time_s": 1.2247532160254195,
+          "rounding_time_s": 0.098591674992349,
+          "total_time_s": 1.3233448910177685,
+          "raw_feasibility_ratio": 0.477,
+          "optimal_solution_ratio": 0.501,
+          "mean_reinstated_edges": 11.12,
+          "feasible_edge_accuracy": 0.9339799313849408,
+          "timed_out_count": 0
+        },
+        "RandomMP": {
+          "dataset": "RandomMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.9236482369201584,
+          "forward_time_s": 5.407170357066207,
+          "rounding_time_s": 0.04929551301756874,
+          "total_time_s": 5.456465870083775,
+          "raw_feasibility_ratio": 0.0,
+          "optimal_solution_ratio": 0.0,
+          "mean_reinstated_edges": 42.357,
+          "feasible_edge_accuracy": 0.8840141295774976,
+          "timed_out_count": 0
+        },
+        "BSDS300": {
+          "dataset": "BSDS300",
+          "num_graphs": 100,
+          "opt_obj_ratio": 0.9609841652259361,
+          "forward_time_s": 0.07683592499233782,
+          "rounding_time_s": 0.054169993032701313,
+          "total_time_s": 0.13100591802503914,
+          "raw_feasibility_ratio": 0.32,
+          "optimal_solution_ratio": 0.23,
+          "mean_reinstated_edges": 3.9,
+          "feasible_edge_accuracy": 0.9544805576551608,
+          "timed_out_count": 0
+        },
+        "CREMI": {
+          "dataset": "CREMI",
+          "num_graphs": 3,
+          "opt_obj_ratio": 0.7829988785935275,
+          "forward_time_s": 5.084427066962235,
+          "rounding_time_s": 0.34014359198044986,
+          "total_time_s": 5.4245706589426845,
+          "raw_feasibility_ratio": 0.0,
+          "optimal_solution_ratio": 0.0,
+          "mean_reinstated_edges": 37327.666666666664,
+          "feasible_edge_accuracy": 0.8087694359594833,
+          "timed_out_count": 0
+        },
+        "Knott": {
+          "dataset": "Knott",
+          "num_graphs": 150,
+          "opt_obj_ratio": 0.9487888295111436,
+          "forward_time_s": 0.31133559899171814,
+          "rounding_time_s": 0.002723064972087741,
+          "total_time_s": 0.3140586639638059,
+          "raw_feasibility_ratio": 0.35333333333333333,
+          "optimal_solution_ratio": 0.22,
+          "mean_reinstated_edges": 5.433333333333334,
+          "feasible_edge_accuracy": 0.9673650025471218,
+          "timed_out_count": 0
+        }
+      },
+      "h_mean": 0.9123751756785254,
+      "forward_time_s": 12.104522164037917,
+      "rounding_time_s": 0.5449238379951566,
+      "total_time_s": 12.649446002033073,
+      "has_timeout_or_oom": false
+    },
+    {
+      "key": "RandomMP/LR",
+      "train_dataset": "RandomMP",
+      "variant": "LR",
+      "depth": null,
+      "alpha": null,
+      "cycle_len": null,
+      "per_dataset": {
+        "IrisMP": {
+          "dataset": "IrisMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.7766616021608567,
+          "forward_time_s": 0.014342927082907408,
+          "rounding_time_s": 0.0074343730811960995,
+          "total_time_s": 0.021777300164103508,
+          "raw_feasibility_ratio": 0.058,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 26.883,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "RandomMP": {
+          "dataset": "RandomMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.38966535374780037,
+          "forward_time_s": 0.02753027295693755,
+          "rounding_time_s": 0.16144361399346963,
+          "total_time_s": 0.18897388695040718,
+          "raw_feasibility_ratio": 0.0,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 322.266,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "BSDS300": {
+          "dataset": "BSDS300",
+          "num_graphs": 100,
+          "opt_obj_ratio": 0.7931968128943665,
+          "forward_time_s": 0.001396982988808304,
+          "rounding_time_s": 0.0016908629913814366,
+          "total_time_s": 0.0030878459801897407,
+          "raw_feasibility_ratio": 0.01,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 18.1,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "CREMI": {
+          "dataset": "CREMI",
+          "num_graphs": 3,
+          "opt_obj_ratio": 0.9084513908702153,
+          "forward_time_s": 0.367997734923847,
+          "rounding_time_s": 0.1439693529973738,
+          "total_time_s": 0.5119670879212208,
+          "raw_feasibility_ratio": 0.0,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 27529.0,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "Knott": {
+          "dataset": "Knott",
+          "num_graphs": 150,
+          "opt_obj_ratio": 0.8513697893530313,
+          "forward_time_s": 0.002830174984410405,
+          "rounding_time_s": 0.0034243770060129464,
+          "total_time_s": 0.0062545519904233515,
+          "raw_feasibility_ratio": 0.02666666666666667,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 20.246666666666666,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        }
+      },
+      "h_mean": 0.6765954870542629,
+      "forward_time_s": null,
+      "rounding_time_s": null,
+      "total_time_s": 0.7320606730063446,
+      "has_timeout_or_oom": false
+    },
+    {
+      "key": "RandomMP/MLP",
+      "train_dataset": "RandomMP",
+      "variant": "MLP",
+      "depth": null,
+      "alpha": null,
+      "cycle_len": null,
+      "per_dataset": {
+        "IrisMP": {
+          "dataset": "IrisMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.7973973139988295,
+          "forward_time_s": 0.1707686830777675,
+          "rounding_time_s": 0.009426407923456281,
+          "total_time_s": 0.18019509100122377,
+          "raw_feasibility_ratio": 0.023,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 22.656,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "RandomMP": {
+          "dataset": "RandomMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.40774328006393273,
+          "forward_time_s": 0.5850520959938876,
+          "rounding_time_s": 0.16868686897214502,
+          "total_time_s": 0.7537389649660327,
+          "raw_feasibility_ratio": 0.0,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 321.21,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "BSDS300": {
+          "dataset": "BSDS300",
+          "num_graphs": 100,
+          "opt_obj_ratio": 0.8203364925037164,
+          "forward_time_s": 0.007568023982457817,
+          "rounding_time_s": 0.03903706400888041,
+          "total_time_s": 0.04660508799133822,
+          "raw_feasibility_ratio": 0.0,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 17.62,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "CREMI": {
+          "dataset": "CREMI",
+          "num_graphs": 3,
+          "opt_obj_ratio": 0.8601568678121415,
+          "forward_time_s": 0.8074378960300237,
+          "rounding_time_s": 0.19506295799510553,
+          "total_time_s": 1.0025008540251292,
+          "raw_feasibility_ratio": 0.0,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 32677.666666666668,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "Knott": {
+          "dataset": "Knott",
+          "num_graphs": 150,
+          "opt_obj_ratio": 0.9003418778873907,
+          "forward_time_s": 0.18467438902007416,
+          "rounding_time_s": 0.002972855989355594,
+          "total_time_s": 0.18764724500942975,
+          "raw_feasibility_ratio": 0.08,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": 20.886666666666667,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        }
+      },
+      "h_mean": 0.6945521644672639,
+      "forward_time_s": null,
+      "rounding_time_s": null,
+      "total_time_s": 2.1706872429931536,
+      "has_timeout_or_oom": false
+    },
+    {
+      "key": "GAEC",
+      "train_dataset": "-",
+      "variant": "GAEC",
+      "depth": null,
+      "alpha": null,
+      "cycle_len": null,
+      "per_dataset": {
+        "IrisMP": {
+          "dataset": "IrisMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.9967317418112954,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 0.19039203209104016,
+          "total_time_s": 0.19039203209104016,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 0.87,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "RandomMP": {
+          "dataset": "RandomMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.9828900284861917,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 0.7961334519204684,
+          "total_time_s": 0.7961334519204684,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 0.001,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "BSDS300": {
+          "dataset": "BSDS300",
+          "num_graphs": 100,
+          "opt_obj_ratio": 0.9960601046388652,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 0.016763450053986162,
+          "total_time_s": 0.016763450053986162,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 0.81,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "CREMI": {
+          "dataset": "CREMI",
+          "num_graphs": 3,
+          "opt_obj_ratio": 0.9999656898113881,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 1.5859213880612515,
+          "total_time_s": 1.5859213880612515,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 0.3333333333333333,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "Knott": {
+          "dataset": "Knott",
+          "num_graphs": 150,
+          "opt_obj_ratio": 0.9994036103539723,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 0.10764237371040508,
+          "total_time_s": 0.10764237371040508,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 0.94,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        }
+      },
+      "h_mean": 0.9949707551601426,
+      "forward_time_s": null,
+      "rounding_time_s": null,
+      "total_time_s": 2.6968526958371513,
+      "has_timeout_or_oom": false
+    },
+    {
+      "key": "Time-bounded GAEC",
+      "train_dataset": "-",
+      "variant": "Time-bounded GAEC",
+      "depth": null,
+      "alpha": null,
+      "cycle_len": null,
+      "per_dataset": {
+        "IrisMP": {
+          "dataset": "IrisMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.9967317418112954,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 0.19602054823189974,
+          "total_time_s": 0.19602054823189974,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 0.87,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "RandomMP": {
+          "dataset": "RandomMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.9828900284861917,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 0.8433104099822231,
+          "total_time_s": 0.8433104099822231,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 0.001,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "BSDS300": {
+          "dataset": "BSDS300",
+          "num_graphs": 100,
+          "opt_obj_ratio": 0.9960601046388652,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 0.01772905426332727,
+          "total_time_s": 0.01772905426332727,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 0.81,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "CREMI": {
+          "dataset": "CREMI",
+          "num_graphs": 3,
+          "opt_obj_ratio": 0.366130180820689,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 0.4923314000479877,
+          "total_time_s": 0.4923314000479877,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 0.0,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 3
+        },
+        "Knott": {
+          "dataset": "Knott",
+          "num_graphs": 150,
+          "opt_obj_ratio": 0.9956708512616558,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 0.11768621311057359,
+          "total_time_s": 0.11768621311057359,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 0.9333333333333333,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 1
+        }
+      },
+      "h_mean": 0.7396166100839666,
+      "forward_time_s": null,
+      "rounding_time_s": null,
+      "total_time_s": 1.6670776256360114,
+      "has_timeout_or_oom": false
+    },
+    {
+      "key": "LP solver",
+      "train_dataset": "-",
+      "variant": "LP solver",
+      "depth": null,
+      "alpha": null,
+      "cycle_len": null,
+      "per_dataset": {
+        "IrisMP": {
+          "dataset": "IrisMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.9997127777145522,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 9.16255223628832,
+          "total_time_s": 9.16255223628832,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 0.996,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "RandomMP": {
+          "dataset": "RandomMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 0.9582632051890132,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 57.316973575623706,
+          "total_time_s": 57.316973575623706,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 0.037,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "BSDS300": {
+          "dataset": "BSDS300",
+          "num_graphs": 100,
+          "opt_obj_ratio": 1.0,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 0.46042913728160784,
+          "total_time_s": 0.46042913728160784,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 1.0,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "CREMI": {
+          "dataset": "CREMI",
+          "num_graphs": 3,
+          "opt_obj_ratio": "OOT",
+          "forward_time_s": 0.0,
+          "rounding_time_s": 33.662878469971474,
+          "total_time_s": 33.662878469971474,
+          "raw_feasibility_ratio": null,
+          "optimal_solution_ratio": null,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 2
+        },
+        "Knott": {
+          "dataset": "Knott",
+          "num_graphs": 150,
+          "opt_obj_ratio": 0.9998113259145072,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 2.066851264506113,
+          "total_time_s": 2.066851264506113,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 0.9866666666666667,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        }
+      },
+      "h_mean": null,
+      "forward_time_s": null,
+      "rounding_time_s": null,
+      "total_time_s": 102.66968468367122,
+      "has_timeout_or_oom": true
+    },
+    {
+      "key": "ILP solver",
+      "train_dataset": "-",
+      "variant": "ILP solver",
+      "depth": null,
+      "alpha": null,
+      "cycle_len": null,
+      "per_dataset": {
+        "IrisMP": {
+          "dataset": "IrisMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 1.0,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 30.029924557893537,
+          "total_time_s": 30.029924557893537,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 1.0,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "RandomMP": {
+          "dataset": "RandomMP",
+          "num_graphs": 1000,
+          "opt_obj_ratio": 1.0,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 362.48146963247564,
+          "total_time_s": 362.48146963247564,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 1.0,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "BSDS300": {
+          "dataset": "BSDS300",
+          "num_graphs": 100,
+          "opt_obj_ratio": 1.0,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 0.3688265481614508,
+          "total_time_s": 0.3688265481614508,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 1.0,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "CREMI": {
+          "dataset": "CREMI",
+          "num_graphs": 3,
+          "opt_obj_ratio": 1.0,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 726.3084536800161,
+          "total_time_s": 726.3084536800161,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 1.0,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        },
+        "Knott": {
+          "dataset": "Knott",
+          "num_graphs": 150,
+          "opt_obj_ratio": 1.0,
+          "forward_time_s": 0.0,
+          "rounding_time_s": 0.6160706793889403,
+          "total_time_s": 0.6160706793889403,
+          "raw_feasibility_ratio": 1.0,
+          "optimal_solution_ratio": 1.0,
+          "mean_reinstated_edges": null,
+          "feasible_edge_accuracy": null,
+          "timed_out_count": 0
+        }
+      },
+      "h_mean": 1.0,
+      "forward_time_s": null,
+      "rounding_time_s": null,
+      "total_time_s": 1119.8047450979357,
+      "has_timeout_or_oom": false
+    }
+  ],
+  "table2": [
+    {
+      "num_nodes": 10,
+      "num_edges": 29,
+      "gaec_ms": 0.1009200350381434,
+      "gaec_obj": -13.15655423600867,
+      "lp_ms": 5.672461003996432,
+      "lp_obj": -13.15655423600867,
+      "ilp_ms": 4.5049189939163625,
+      "ilp_obj": -13.15655423600867,
+      "gcn_ms": 3.8340379833243787,
+      "gcn_obj": -13.15655423600867,
+      "gcn_forward_ms": 3.5553969792090356,
+      "gcn_rounding_ms": 0.2786410041153431,
+      "gcn_rounding_pct": 7.267559824061573
+    },
+    {
+      "num_nodes": 100,
+      "num_edges": 378,
+      "gaec_ms": 0.5740909837186337,
+      "gaec_obj": -316.0011761470402,
+      "lp_ms": 34.937735996209085,
+      "lp_obj": -317.55862791625634,
+      "ilp_ms": 165.22693197475746,
+      "ilp_obj": -323.2790903484583,
+      "gcn_ms": 8.57900595292449,
+      "gcn_obj": -295.89737466715536,
+      "gcn_forward_ms": 8.100004983134568,
+      "gcn_rounding_ms": 0.47900096978992224,
+      "gcn_rounding_pct": 5.583408758757604
+    },
+    {
+      "num_nodes": 1000,
+      "num_edges": 3830,
+      "gaec_ms": 6.071970972698182,
+      "gaec_obj": -3048.1349005806946,
+      "lp_ms": 567.584951990284,
+      "lp_obj": -2950.0298727046534,
+      "ilp_ms": 2664.389539975673,
+      "ilp_obj": -3104.2201616196194,
+      "gcn_ms": 26.769139978569,
+      "gcn_obj": -2868.209337284448,
+      "gcn_forward_ms": 25.948969007004052,
+      "gcn_rounding_ms": 0.8201709715649486,
+      "gcn_rounding_pct": 3.063867469113935
+    },
+    {
+      "num_nodes": 10000,
+      "num_edges": 37690,
+      "gaec_ms": 73.53290898026899,
+      "gaec_obj": -31233.194901189374,
+      "lp_ms": 7729.992731998209,
+      "lp_obj": -30183.91607631079,
+      "ilp_ms": "OOT",
+      "ilp_obj": "OOT",
+      "gcn_ms": 497.7836489561014,
+      "gcn_obj": -29109.403328856322,
+      "gcn_forward_ms": 491.3506769808009,
+      "gcn_rounding_ms": 6.432971975300461,
+      "gcn_rounding_pct": 1.2923228773767483
+    },
+    {
+      "num_nodes": 100000,
+      "num_edges": 377321,
+      "gaec_ms": 1357.0330209913664,
+      "gaec_obj": -318221.42989895423,
+      "lp_ms": "OOT",
+      "lp_obj": "OOT",
+      "ilp_ms": "OOT",
+      "ilp_obj": "OOT",
+      "gcn_ms": 4923.109083028976,
+      "gcn_obj": -297825.0120060144,
+      "gcn_forward_ms": 4820.304699009284,
+      "gcn_rounding_ms": 102.8043840196915,
+      "gcn_rounding_pct": 2.0882004092511477
+    },
+    {
+      "num_nodes": 1000000,
+      "num_edges": 3776806,
+      "gaec_ms": 20511.87787996605,
+      "gaec_obj": -3192391.7817813307,
+      "lp_ms": "OOT",
+      "lp_obj": "OOT",
+      "ilp_ms": "OOT",
+      "ilp_obj": "OOT",
+      "gcn_ms": 44394.24146100646,
+      "gcn_obj": -2989368.835979633,
+      "gcn_forward_ms": 43010.38526900811,
+      "gcn_rounding_ms": 1383.8561919983476,
+      "gcn_rounding_pct": 3.117197515839646
+    }
+  ],
+  "paper_table1": {
+    "IrisMP/GCN_W_BN": {
+      "train_dataset": "IrisMP",
+      "variant": "GCN_W_BN",
+      "depth": 12,
+      "alpha": 0.001,
+      "l": 3,
+      "IrisMP": 0.9834,
+      "RandomMP": 0.7188,
+      "BSDS300": 0.8912,
+      "CREMI": 0.7255,
+      "Knott": 0.6902,
+      "h.mean": 0.7865,
+      "forward_s": 0.5,
+      "total_s": 4.4
+    },
+    "IrisMP/GIN0_W_BN": {
+      "train_dataset": "IrisMP",
+      "variant": "GIN0_W_BN",
+      "depth": 12,
+      "alpha": 0.01,
+      "l": 3,
+      "IrisMP": 0.9905,
+      "RandomMP": 0.7387,
+      "BSDS300": 0.8474,
+      "CREMI": 0.5464,
+      "Knott": 0.0,
+      "h.mean": 0.0,
+      "forward_s": 0.0,
+      "total_s": 4.0
+    },
+    "IrisMP/Signed_W_BN": {
+      "train_dataset": "IrisMP",
+      "variant": "Signed_W_BN",
+      "depth": 12,
+      "alpha": 0.01,
+      "l": 3,
+      "IrisMP": 0.9878,
+      "RandomMP": 0.2526,
+      "BSDS300": 0.6451,
+      "CREMI": 0.5154,
+      "Knott": 0.3808,
+      "h.mean": 0.451,
+      "forward_s": 1.3,
+      "total_s": 5.3
+    },
+    "IrisMP/RGGCN_HE": {
+      "train_dataset": "IrisMP",
+      "variant": "RGGCN_HE",
+      "depth": 12,
+      "alpha": 0.01,
+      "l": 3,
+      "IrisMP": 0.7976,
+      "RandomMP": 0.1449,
+      "BSDS300": 0.4655,
+      "CREMI": 0.1544,
+      "Knott": 0.1735,
+      "h.mean": 0.2218,
+      "forward_s": 0.1,
+      "total_s": 4.1
+    },
+    "IrisMP/GT": {
+      "train_dataset": "IrisMP",
+      "variant": "GT",
+      "depth": 12,
+      "alpha": 0.001,
+      "l": 3,
+      "IrisMP": 0.794,
+      "RandomMP": 0.2964,
+      "BSDS300": 0.636,
+      "CREMI": 0.4037,
+      "Knott": 0.6038,
+      "h.mean": 0.4836,
+      "forward_s": 0.1,
+      "total_s": 4.0
+    },
+    "IrisMP/LR": {
+      "train_dataset": "IrisMP",
+      "variant": "LR",
+      "IrisMP": 0.6769,
+      "RandomMP": 0.1118,
+      "BSDS300": 0.6824,
+      "CREMI": 0.2689,
+      "Knott": 0.0366,
+      "h.mean": 0.1164,
+      "forward_s": null,
+      "total_s": null
+    },
+    "IrisMP/MLP": {
+      "train_dataset": "IrisMP",
+      "variant": "MLP",
+      "IrisMP": 0.6626,
+      "RandomMP": 0.3127,
+      "BSDS300": 0.7139,
+      "CREMI": 0.2789,
+      "Knott": 0.1493,
+      "h.mean": 0.3051,
+      "forward_s": null,
+      "total_s": null
+    },
+    "RandomMP/GCN_W_BN": {
+      "train_dataset": "RandomMP",
+      "variant": "GCN_W_BN",
+      "depth": 20,
+      "alpha": 0.01,
+      "l": 8,
+      "IrisMP": 0.9762,
+      "RandomMP": 0.9041,
+      "BSDS300": 0.9204,
+      "CREMI": 0.844,
+      "Knott": 0.787,
+      "h.mean": 0.8815,
+      "forward_s": 0.9,
+      "total_s": 4.8
+    },
+    "RandomMP/GIN0_W_BN": {
+      "train_dataset": "RandomMP",
+      "variant": "GIN0_W_BN",
+      "depth": 20,
+      "alpha": 0.01,
+      "l": 8,
+      "IrisMP": 0.9528,
+      "RandomMP": 0.8693,
+      "BSDS300": 0.9109,
+      "CREMI": 0.4812,
+      "Knott": 0.0,
+      "h.mean": 0.0,
+      "forward_s": 0.0,
+      "total_s": 4.0
+    },
+    "RandomMP/Signed_W_BN": {
+      "train_dataset": "RandomMP",
+      "variant": "Signed_W_BN",
+      "depth": 20,
+      "alpha": 0.01,
+      "l": 8,
+      "IrisMP": 0.9709,
+      "RandomMP": 0.8695,
+      "BSDS300": 0.8825,
+      "CREMI": 0.4653,
+      "Knott": 0.6408,
+      "h.mean": 0.712,
+      "forward_s": 2.3,
+      "total_s": 6.3
+    },
+    "RandomMP/RGGCN_HE": {
+      "train_dataset": "RandomMP",
+      "variant": "RGGCN_HE",
+      "depth": 20,
+      "alpha": 0.01,
+      "l": 8,
+      "IrisMP": 0.9703,
+      "RandomMP": 0.8787,
+      "BSDS300": 0.8352,
+      "CREMI": 0.5593,
+      "Knott": "OOM",
+      "h.mean": null,
+      "forward_s": 0.1,
+      "total_s": 2.7
+    },
+    "RandomMP/LR": {
+      "train_dataset": "RandomMP",
+      "variant": "LR",
+      "IrisMP": 0.8035,
+      "RandomMP": 0.3938,
+      "BSDS300": 0.7958,
+      "CREMI": 0.926,
+      "Knott": 0.7335,
+      "h.mean": 0.6681,
+      "forward_s": null,
+      "total_s": null
+    },
+    "RandomMP/MLP": {
+      "train_dataset": "RandomMP",
+      "variant": "MLP",
+      "IrisMP": 0.8985,
+      "RandomMP": 0.3099,
+      "BSDS300": 0.6804,
+      "CREMI": 0.4845,
+      "Knott": 0.1517,
+      "h.mean": 0.3457,
+      "forward_s": null,
+      "total_s": null
+    },
+    "GAEC": {
+      "train_dataset": "-",
+      "variant": "GAEC",
+      "IrisMP": 0.9836,
+      "RandomMP": 0.978,
+      "BSDS300": 0.9997,
+      "CREMI": 0.9958,
+      "Knott": 0.9968,
+      "h.mean": 0.9907,
+      "forward_s": null,
+      "total_s": 23.2
+    },
+    "Time-bounded GAEC": {
+      "train_dataset": "-",
+      "variant": "Time-bounded GAEC",
+      "IrisMP": 0.3642,
+      "RandomMP": 0.0034,
+      "BSDS300": 0.0,
+      "CREMI": 0.1516,
+      "Knott": 0.0,
+      "h.mean": 0.0,
+      "forward_s": null,
+      "total_s": 6.3
+    },
+    "LP solver": {
+      "train_dataset": "-",
+      "variant": "LP solver",
+      "IrisMP": 0.9882,
+      "RandomMP": 0.9525,
+      "BSDS300": 0.9979,
+      "CREMI": 0.9998,
+      "Knott": "OOT",
+      "h.mean": null,
+      "forward_s": null,
+      "total_s": 31918.8
+    },
+    "ILP solver": {
+      "train_dataset": "-",
+      "variant": "ILP solver",
+      "IrisMP": 1.0,
+      "RandomMP": 1.0,
+      "BSDS300": 1.0,
+      "CREMI": 1.0,
+      "Knott": 1.0,
+      "h.mean": 1.0,
+      "forward_s": null,
+      "total_s": 24361.2
+    }
+  },
+  "paper_table2": {
+    "10": {
+      "GAEC": [
+        0.0,
+        -29.0
+      ],
+      "LP": [
+        6.0,
+        -24.0
+      ],
+      "ILP": [
+        11.0,
+        -30.0
+      ],
+      "GCN_W_BN": [
+        29.0,
+        -29.0
+      ]
+    },
+    "100": {
+      "GAEC": [
+        4.0,
+        -327.0
+      ],
+      "LP": [
+        191.0,
+        -246.0
+      ],
+      "ILP": [
+        273.0,
+        -330.0
+      ],
+      "GCN_W_BN": [
+        26.0,
+        -276.0
+      ]
+    },
+    "1000": {
+      "GAEC": [
+        24.0,
+        -3051.0
+      ],
+      "LP": [
+        6585.0,
+        -2970.0
+      ],
+      "ILP": [
+        1299.0,
+        -3093.0
+      ],
+      "GCN_W_BN": [
+        29.0,
+        -2643.0
+      ]
+    },
+    "10000": {
+      "GAEC": [
+        228.0,
+        -32264.0
+      ],
+      "LP": [
+        688851.0,
+        -31531.0
+      ],
+      "ILP": [
+        18604.0,
+        -32682.0
+      ],
+      "GCN_W_BN": [
+        78.0,
+        -27552.0
+      ]
+    },
+    "100000": {
+      "GAEC": [
+        2534.0,
+        -323189.0
+      ],
+      "LP": [
+        "OOT",
+        "OOT"
+      ],
+      "ILP": [
+        2171134.0,
+        -328224.0
+      ],
+      "GCN_W_BN": [
+        557.0,
+        -269122.0
+      ]
+    },
+    "1000000": {
+      "GAEC": [
+        35181.0,
+        -3401783.0
+      ],
+      "LP": [
+        "OOT",
+        "OOT"
+      ],
+      "ILP": [
+        "OOT",
+        "OOT"
+      ],
+      "GCN_W_BN": [
+        8713.0,
+        -2182589.0
+      ]
+    }
+  }
+}

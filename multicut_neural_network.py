@@ -648,14 +648,26 @@ class MulticutNeuralNetwork(nn.Module):
             initial_node_features=initial_node_features,
         )
 
-        # f_e (part 2): Bidirectional Node-to-Edge concatenation (pg 8)
-        directional_edge_embeddings = self.node_to_edge(
-            node_embeddings,
-            undirected_edges,
-        )
-
-        # f_c: MLP edge classification with bidirectional averaging (pg 8)
-        probabilities = self.edge_classifier(directional_edge_embeddings)
+        # f_e (part 2) + f_c: Bidirectional Node-to-Edge concatenation & MLP edge
+        # classification (pg 8). During large-graph eval inference (no grad), process
+        # edges in chunks to keep peak RAM O(chunk * F) with bit-for-bit identical output.
+        num_undir = int(undirected_edges.shape[0])
+        edge_chunk = 250_000
+        if not self.training and not torch.is_grad_enabled() and num_undir > edge_chunk:
+            prob_chunks: list[Tensor] = []
+            for start in range(0, num_undir, edge_chunk):
+                dir_chunk = self.node_to_edge(
+                    node_embeddings,
+                    undirected_edges[start : start + edge_chunk],
+                )
+                prob_chunks.append(self.edge_classifier(dir_chunk))
+            probabilities = torch.cat(prob_chunks, dim=0)
+        else:
+            directional_edge_embeddings = self.node_to_edge(
+                node_embeddings,
+                undirected_edges,
+            )
+            probabilities = self.edge_classifier(directional_edge_embeddings)
 
         # f_r: Thresholding + GPU/CPU message-passing CCL rounding (pg 8)
         rounding: RoundingResult | None = None

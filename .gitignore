@@ -3,3 +3,5 @@ Files/
 __pycache__/
 .vscode/
 dataset/
+py-venv/
+
